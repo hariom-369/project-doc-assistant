@@ -1,0 +1,182 @@
+[
+  {
+    "file": "contract_conditions.pdf",
+    "title": "Contract Conditions",
+    "doc_type": "contract_conditions",
+    "issue_date": "2024-01-05",
+    "effective_date": "2024-02-01",
+    "package": "all"
+  },
+  {
+    "file": "technical_specification.pdf",
+    "title": "Technical Specification",
+    "doc_type": "technical_specification",
+    "issue_date": "2024-01-10",
+    "effective_date": "2024-02-01",
+    "package": "all"
+  },
+  {
+    "file": "quality_manual.pdf",
+    "title": "Quality Manual",
+    "doc_type": "quality_manual",
+    "issue_date": "2024-01-15",
+    "effective_date": "2024-02-01",
+    "package": "all"
+  },
+  {
+    "file": "circular_01_2024.pdf",
+    "title": "Circular 01/2024",
+    "doc_type": "circular",
+    "issue_date": "2024-05-10",
+    "effective_date": "2024-06-01",
+    "package": "all",
+    "amends_title": "Technical Specification",
+    "amends_clause": "4.12.2"
+  },
+  {
+    "file": "circular_02_2024.pdf",
+    "title": "Circular 02/2024",
+    "doc_type": "circular",
+    "issue_date": "2024-08-15",
+    "effective_date": "2024-09-01",
+    "package": "all",
+    "amends_title": "Contract Conditions",
+    "amends_clause": "14.3"
+  },
+  {
+    "file": "circular_03_2025.pdf",
+    "title": "Circular 03/2025",
+    "doc_type": "circular",
+    "issue_date": "2025-05-20",
+    "effective_date": "2025-06-01",
+    "package": "all",
+    "amends_title": "Technical Specification",
+    "amends_clause": "4.12.3"
+  },
+  {
+    "file": "circular_04_2025.pdf",
+    "title": "Circular 04/2025",
+    "doc_type": "circular",
+    "issue_date": "2025-07-01",
+    "effective_date": "2025-07-15",
+    "package": "all",
+    "amends_title": "Technical Specification",
+    "amends_clause": "505.2"
+  },
+  {
+    "file": "circular_05_2025.pdf",
+    "title": "Circular 05/2025",
+    "doc_type": "circular",
+    "issue_date": "2025-09-10",
+    "effective_date": "2025-10-01",
+    "package": "all",
+    "amends_title": "Contract Conditions",
+    "amends_clause": "14.7"
+  },
+  {
+    "file": "circular_06_2025.pdf",
+    "title": "Circular 06/2025",
+    "doc_type": "circular",
+    "issue_date": "2025-10-15",
+    "effective_date": "2025-11-01",
+    "package": "all",
+    "amends_title": "Technical Specification",
+    "amends_clause": "305.3"
+  },
+  {
+    "file": "mom_all_01.pdf",
+    "title": "Minutes of Meeting \u2014 General Review #01",
+    "doc_type": "minutes",
+    "issue_date": "2024-04-10",
+    "effective_date": "2024-04-10",
+    "package": "all"
+  },
+  {
+    "file": "mom_all_02.pdf",
+    "title": "Minutes of Meeting \u2014 Monsoon Preparedness",
+    "doc_type": "minutes",
+    "issue_date": "2024-07-20",
+    "effective_date": "2024-07-20",
+    "package": "all"
+  },
+  {
+    "file": "mom_all_03.pdf",
+    "title": "Minutes of Meeting \u2014 Quality & Lab Calibration",
+    "doc_type": "minutes",
+    "issue_date": "2025-02-05",
+    "effective_date": "2025-02-05",
+    "package": "all"
+  },
+  {
+    "file": "mom_pkg1_01.pdf",
+    "title": "Minutes of Meeting \u2014 PKG-1 Kickoff",
+    "doc_type": "minutes",
+    "issue_date": "2024-06-15",
+    "effective_date": "2024-06-15",
+    "package": "PKG-1"
+  },
+  {
+    "file": "mom_pkg1_02.pdf",
+    "title": "Minutes of Meeting \u2014 PKG-1 Utility Shifting",
+    "doc_type": "minutes",
+    "issue_date": "2024-11-12",
+    "effective_date": "2024-11-12",
+    "package": "PKG-1"
+  },
+  {
+    "file": "mom_pkg1_03.pdf",
+    "title": "Minutes of Meeting \u2014 PKG-1 Structures",
+    "doc_type": "minutes",
+    "issue_date": "2025-03-18",
+    "effective_date": "2025-03-18",
+    "package": "PKG-1"
+  },
+  {
+    "file": "mom_pkg2_01.pdf",
+    "title": "Minutes of Meeting \u2014 PKG-2 Batching Plant",
+    "doc_type": "minutes",
+    "issue_date": "2024-07-02",
+    "effective_date": "2024-07-02",
+    "package": "PKG-2"
+  },
+  {
+    "file": "mom_pkg2_02.pdf",
+    "title": "Minutes of Meeting \u2014 PKG-2 ROB Launching",
+    "doc_type": "minutes",
+    "issue_date": "2025-01-22",
+    "effective_date": "2025-01-22",
+    "package": "PKG-2"
+  },
+  {
+    "file": "scanned_site_order_01.pdf",
+    "title": "Site Order 12 (Scanned)",
+    "doc_type": "other",
+    "issue_date": "2025-03-01",
+    "effective_date": "2025-03-01",
+    "package": "all"
+  },
+  {
+    "file": "scanned_soil_memo_02.pdf",
+    "title": "Geotech Memo 07 (Scanned)",
+    "doc_type": "other",
+    "issue_date": "2025-04-01",
+    "effective_date": "2025-04-01",
+    "package": "PKG-1"
+  },
+  {
+    "file": "memo_service_road_vg30.pdf",
+    "title": "Service Road Bitumen Memo (North)",
+    "doc_type": "other",
+    "issue_date": "2025-01-15",
+    "effective_date": "2025-01-15",
+    "package": "all"
+  },
+  {
+    "file": "memo_service_road_vg40.pdf",
+    "title": "Service Road Bitumen Memo (South)",
+    "doc_type": "other",
+    "issue_date": "2025-04-10",
+    "effective_date": "2025-04-10",
+    "package": "all"
+  }
+]

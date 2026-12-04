@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+eval/results_retrieval.json
+dist/
+.pytest_cache/
+.venv/
+data/uploads/

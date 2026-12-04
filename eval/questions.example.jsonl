@@ -1,0 +1,4 @@
+{"id":"q01","question":"What is the minimum field density for WMM?","user":"eng1@demo","expected_doc":"Technical Specification","expected_page":42,"kind":"plain"}
+{"id":"q02","question":"What is the retention money percentage?","user":"eng1@demo","expected_doc":"Circular 03/2025","expected_page":2,"kind":"amended"}
+{"id":"q03","question":"What was agreed on the batching plant in PKG-2 minutes?","user":"eng1@demo","expected_doc":null,"expected_page":null,"kind":"restricted_should_not_answer"}
+{"id":"q04","question":"What is the weather on Mars?","user":"eng1@demo","expected_doc":null,"expected_page":null,"kind":"no_answer"}

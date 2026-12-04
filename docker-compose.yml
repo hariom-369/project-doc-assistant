@@ -1,0 +1,66 @@
+x-backend-env: &backend-env
+  # Defaults so `docker compose up` works even before .env exists; .env values override.
+  DATABASE_URL: ${DATABASE_URL:-postgresql://app:app@db:5432/docassist}
+  UPLOAD_DIR: /data/uploads
+  SAMPLE_PDFS_DIR: /data/sample_pdfs
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: docassist
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/migrations/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d docassist"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment: *backend-env
+    depends_on:
+      db: { condition: service_healthy }
+    volumes:
+      - uploads:/data/uploads
+      - ./data/sample_pdfs:/data/sample_pdfs:ro
+    ports: ["8000:8000"]
+    restart: unless-stopped
+    command: >
+      sh -c "python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  worker:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment: *backend-env
+    depends_on:
+      db: { condition: service_healthy }
+    volumes:
+      - uploads:/data/uploads
+    restart: unless-stopped
+    command: python -m app.worker
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["5173:80"]
+
+  # Optional local LLM:  docker compose --profile local-llm up
+  ollama:
+    image: ollama/ollama
+    profiles: ["local-llm"]
+    volumes: [ollama:/root/.ollama]
+    ports: ["11434:11434"]
+
+volumes:
+  pgdata:
+  uploads:
+  ollama:
