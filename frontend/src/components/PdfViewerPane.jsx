@@ -3,7 +3,7 @@ import { Document, Page, pdfjs } from "react-pdf";
 import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
-import { api, token } from "../api/client.js";
+import { api, apiUrl, token } from "../api/client.js";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
 
@@ -44,7 +44,7 @@ export default function PdfViewerPane({ target, onClose }) {
   const fileConfig = useMemo(() => {
     if (!target?.document_id) return null;
     return {
-      url: `/api/documents/${target.document_id}/file`,
+      url: apiUrl(`/documents/${target.document_id}/file`),
       httpHeaders: { Authorization: `Bearer ${token()}` },
     };
   }, [target?.document_id]);

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { api, token } from "../api/client.js";
+import { api, apiUrl, token } from "../api/client.js";
 import Layout from "../components/Layout.jsx";
 
 const DOC_TYPES = [
@@ -134,7 +134,7 @@ export default function AdminDocuments() {
   const openPdf = async (doc) => {
     // Open the tab synchronously, otherwise the browser treats it as a blocked pop-up
     const tab = window.open("", "_blank");
-    const res = await fetch(`/api/documents/${doc.id}/file`, {
+    const res = await fetch(apiUrl(`/documents/${doc.id}/file`), {
       headers: { Authorization: `Bearer ${token()}` },
     });
     if (!res.ok || !tab) {

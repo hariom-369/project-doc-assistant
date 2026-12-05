@@ -1,9 +1,12 @@
 from contextlib import contextmanager
+from pathlib import Path
 
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
 from .config import settings
+
+INIT_SQL_PATH = Path(__file__).resolve().parent.parent / "migrations" / "init.sql"
 
 pool = ConnectionPool(settings.database_url, min_size=1, max_size=10,
                       kwargs={"row_factory": dict_row}, open=False)
@@ -25,6 +28,9 @@ def get_conn():
 def ensure_schema() -> None:
     with get_conn() as conn:
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('docassist-schema'))")
+        exists = conn.execute("SELECT to_regclass('public.users') AS tbl").fetchone()["tbl"]
+        if not exists and INIT_SQL_PATH.exists():
+            conn.execute(INIT_SQL_PATH.read_text(encoding="utf-8"))
         for statement in SCHEMA_UPGRADES:
             conn.execute(statement)
         conn.commit()

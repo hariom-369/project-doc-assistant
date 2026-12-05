@@ -1,3 +1,7 @@
+const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/+$/, "");
+
+export const apiUrl = (path) => `${API_BASE}/api${path}`;
+
 export const token = () => localStorage.getItem("token");
 
 export function clearAuth() {
@@ -25,7 +29,7 @@ export async function api(path, opts = {}) {
   if (t) {
     headers.Authorization = `Bearer ${t}`;
   }
-  const res = await fetch(`/api${path}`, { ...opts, headers });
+  const res = await fetch(apiUrl(path), { ...opts, headers });
   if (res.status === 401 && !path.startsWith("/auth/login")) {
     clearAuth();
     window.location.href = "/login";
@@ -40,7 +44,7 @@ export async function api(path, opts = {}) {
 
 export async function streamChat(payload, handlers = {}) {
   const t = token();
-  const res = await fetch("/api/chat/stream", {
+  const res = await fetch(apiUrl("/chat/stream"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
