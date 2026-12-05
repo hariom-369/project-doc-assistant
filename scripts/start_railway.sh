@@ -14,5 +14,5 @@ until python -m app.seed; do
   sleep 2
 done
 
-python -m app.worker &
+export RUN_EMBEDDED_WORKER=true
 exec uvicorn app.main:app --host 0.0.0.0 --port "${PORT:-8000}"

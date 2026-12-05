@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     ocr_lang: str = "eng"
     max_upload_mb: int = 50
     stale_job_minutes: int = 15
+    run_embedded_worker: bool = False
 
     # Variant toggles (all 4 supported; C active by default)
     active_variant: str = "C"

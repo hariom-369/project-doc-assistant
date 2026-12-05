@@ -1,12 +1,26 @@
+from contextlib import asynccontextmanager
+import threading
+
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api import admin, auth, chat, documents, feedback
 from .api.documents import compute_chunk_highlight
+from .config import settings
 from .db import get_conn
 from .security import CurrentUser, get_current_user
 
-app = FastAPI(title="Project Document Assistant")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if settings.run_embedded_worker:
+        from .worker import main as worker_main
+
+        threading.Thread(target=worker_main, name="embedded-worker", daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Project Document Assistant", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
