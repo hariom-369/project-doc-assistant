@@ -4,6 +4,17 @@ An assistant for one road project's documents (contract conditions, technical sp
 
 ---
 
+## Live Demo
+
+Use the links below to open and test the deployed application directly (sign in using any of the [Demo accounts](#demo-accounts) below):
+
+- **Web Application (Direct Public Link):** https://frontend-production-f0445db0.up.railway.app
+- **Backend API & Interactive Docs (Swagger):** https://backend-production-74eb892a.up.railway.app/docs
+- **Backend Health Check:** https://backend-production-74eb892a.up.railway.app/api/health
+- **Vercel Frontend Deployment:** https://project-doc-assistant-janardana.vercel.app *(requires Vercel team login if Deployment Protection is enabled; use the direct public link above for instant access)*
+
+---
+
 ## Quick start
 
 ```bash
