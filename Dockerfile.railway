@@ -3,6 +3,8 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     HF_HOME=/opt/hf-cache \
+    EMBEDDER_BACKEND=onnx \
+    MALLOC_ARENA_MAX=2 \
     PIP_DEFAULT_TIMEOUT=180 \
     PIP_RETRIES=10
 
@@ -10,12 +12,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /srv
-RUN pip install --no-cache-dir "torch>=2.2,<3" --index-url https://download.pytorch.org/whl/cpu
-COPY backend/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY backend/requirements.railway.txt .
+RUN pip install --no-cache-dir -r requirements.railway.txt
 
 ARG EMBEDDING_MODEL=BAAI/bge-small-en-v1.5
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('${EMBEDDING_MODEL}')"
+RUN python -c "from huggingface_hub import hf_hub_download; hf_hub_download('${EMBEDDING_MODEL}', 'tokenizer.json'); hf_hub_download('${EMBEDDING_MODEL}', 'onnx/model.onnx')"
+
+ENV HF_HUB_OFFLINE=1
 
 COPY backend/ /srv/
 COPY data/sample_pdfs /opt/sample_pdfs

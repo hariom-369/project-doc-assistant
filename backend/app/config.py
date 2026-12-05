@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dim: int = 384
     embedding_batch_size: int = 32
+    embedder_backend: str = "auto"
     top_k: int = 8
     relevance_threshold: float = 0.55  # cosine similarity; calibrate with eval/run_eval.py --retrieval-only
     upload_dir: str = "/data/uploads"

@@ -14,8 +14,10 @@ from .security import CurrentUser, get_current_user
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     if settings.run_embedded_worker:
+        from .services.ingestion.embeddings import get_embedder
         from .worker import main as worker_main
 
+        get_embedder()
         threading.Thread(target=worker_main, name="embedded-worker", daemon=True).start()
     yield
 
